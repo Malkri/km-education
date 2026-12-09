@@ -3,11 +3,13 @@
 import { FormEvent, useState } from "react";
 
 const ENGLISH_3_4 = "VCE English Units 3 and 4";
+const ENGLISH_1_2 = "VCE English Units 1 and 2";
 
 type SubmitStatus = "idle" | "submitting" | "success" | "error";
 
 export function BookingForm() {
   const [selectedSubjects, setSelectedSubjects] = useState<string[]>([]);
+  const [role, setRole] = useState<"student" | "parent">("student");
   const [status, setStatus] = useState<SubmitStatus>("idle");
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
@@ -21,10 +23,15 @@ export function BookingForm() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          studentName: data.get("studentName"),
-          parentName: data.get("parentName"),
-          email: data.get("email"),
-          phone: data.get("phone"),
+          role,
+          studentFirstName: data.get("studentFirstName"),
+          studentLastName: data.get("studentLastName"),
+          studentEmail: data.get("studentEmail"),
+          studentPhone: data.get("studentPhone"),
+          parentFirstName: data.get("parentFirstName"),
+          parentLastName: data.get("parentLastName"),
+          parentEmail: data.get("parentEmail"),
+          parentPhone: data.get("parentPhone"),
           school: data.get("school"),
           subjects: selectedSubjects,
           englishTexts: data.get("englishTexts") || undefined,
@@ -35,6 +42,7 @@ export function BookingForm() {
 
       setStatus("success");
       form.reset();
+      setRole("student");
       setSelectedSubjects([]);
     } catch {
       setStatus("error");
@@ -90,24 +98,46 @@ export function BookingForm() {
           onSubmit={handleSubmit}
           className="bg-paper p-8 lg:p-10 border border-ink/5 shadow-sm space-y-6"
         >
-          <div className="grid grid-cols-2 gap-6">
-            <div>
-              <label className={labelClass}>Student Name</label>
-              <input type="text" name="studentName" required className={inputClass} />
+          <fieldset>
+            <legend className={labelClass}>Are you a student or parent? *</legend>
+            <div className="grid grid-cols-2 gap-3 mt-2">
+              {(["student", "parent"] as const).map((option) => (
+                <label key={option} className={`relative cursor-pointer border p-4 text-center text-sm transition-colors ${role === option ? "bg-brand text-paper border-brand" : "border-ink/15 hover:border-brand"}`}>
+                  <input type="radio" name="role" value={option} checked={role === option} onChange={() => setRole(option)} className="sr-only peer" />
+                  <span className="block peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4">
+                    {option === "student" ? "Student" : "Parent / Guardian"}
+                  </span>
+                </label>
+              ))}
             </div>
-            <div>
-              <label className={labelClass}>Parent Name</label>
-              <input type="text" name="parentName" required className={inputClass} />
-            </div>
-          </div>
-          <div>
-            <label className={labelClass}>Email</label>
-            <input type="email" name="email" required className={inputClass} />
-          </div>
-          <div>
-            <label className={labelClass}>Phone</label>
-            <input type="tel" name="phone" required className={inputClass} />
-          </div>
+          </fieldset>
+          {(["student", "parent"] as const).map((person) => (
+            <fieldset key={person} className="border-t border-ink/15 pt-4">
+              <legend className="pr-3 text-sm font-medium text-brand">
+                {person === "student" ? "Student Details" : "Parent / Guardian Details"}
+              </legend>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                {([
+                  ["FirstName", "First Name", "text"],
+                  ["LastName", "Last Name", "text"],
+                  ["Email", "Email", "email"],
+                  ["Phone", "Phone Number", "tel"],
+                ] as const).map(([suffix, label, type]) => {
+                  const name = `${person}${suffix}`;
+                  const required = person === role || (person === "student" && type === "text");
+                  return (
+                    <div key={name}>
+                      <label htmlFor={`booking-${name}`} className={labelClass}>{label}{required ? " *" : ""}</label>
+                      <input id={`booking-${name}`} name={name} type={type} required={required} className={inputClass} />
+                      {person === "student" && suffix === "Email" && (
+                        <p className="text-xs text-ink/60 mt-1">Please use a personal email rather than a school email.</p>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </fieldset>
+          ))}
           <div>
             <label htmlFor="booking-school" className={labelClass}>School</label>
             <input id="booking-school" type="text" name="school" required className={inputClass} />
@@ -130,7 +160,7 @@ export function BookingForm() {
               ))}
             </div>
           </div>
-          {selectedSubjects.includes(ENGLISH_3_4) && (
+          {(selectedSubjects.includes(ENGLISH_3_4) || selectedSubjects.includes(ENGLISH_1_2)) && (
             <div>
               <label className="text-sm font-light text-ink/70 block mb-2">
                 What texts/framework are you studying, and if possible give the order of
