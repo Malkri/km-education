@@ -25,6 +25,7 @@ export function BookingForm() {
           parentName: data.get("parentName"),
           email: data.get("email"),
           phone: data.get("phone"),
+          school: data.get("school"),
           subjects: selectedSubjects,
           englishTexts: data.get("englishTexts") || undefined,
         }),
@@ -106,6 +107,10 @@ export function BookingForm() {
           <div>
             <label className={labelClass}>Phone</label>
             <input type="tel" name="phone" required className={inputClass} />
+          </div>
+          <div>
+            <label htmlFor="booking-school" className={labelClass}>School</label>
+            <input id="booking-school" type="text" name="school" required className={inputClass} />
           </div>
           <div>
             <label className={labelClass}>Subject(s)</label>
