@@ -21,16 +21,17 @@ export async function POST(req: NextRequest) {
   }
 
   const body = await req.json();
-  const { studentName, parentName, email, phone, subjects, englishTexts } = body as {
+  const { studentName, parentName, email, phone, school, subjects, englishTexts } = body as {
     studentName?: string;
     parentName?: string;
     email?: string;
     phone?: string;
+    school?: string;
     subjects?: string[];
     englishTexts?: string;
   };
 
-  if (!studentName || !parentName || !email || !phone) {
+  if (!studentName || !parentName || !email || !phone || typeof school !== "string" || !school.trim()) {
     return NextResponse.json({ error: "Missing required fields." }, { status: 400 });
   }
 
@@ -42,6 +43,7 @@ export async function POST(req: NextRequest) {
     <p><strong>Parent Name:</strong> ${escapeHtml(parentName)}</p>
     <p><strong>Email:</strong> ${escapeHtml(email)}</p>
     <p><strong>Phone:</strong> ${escapeHtml(phone)}</p>
+    <p><strong>School:</strong> ${escapeHtml(school.trim())}</p>
     <p><strong>Subject(s):</strong> ${subjectList.length ? escapeHtml(subjectList.join(", ")) : "—"}</p>
     ${englishTexts ? `<p><strong>VCE English texts/framework:</strong> ${escapeHtml(englishTexts).replace(/\n/g, "<br>")}</p>` : ""}
   `;
