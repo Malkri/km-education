@@ -71,7 +71,7 @@ export function BookingForm() {
 
   const inputClass =
     "w-full border-b border-ink/15 py-3 focus:outline-none focus:border-brand transition-colors text-sm font-light bg-transparent";
-  const labelClass = "text-[10px] uppercase tracking-[0.2em] text-ink/40 font-mono block mb-1";
+  const labelClass = "text-sm font-medium text-ink/90 block mb-2";
 
   return (
     <section id="book" className="py-24 lg:py-32 px-6 bg-brand/5">
@@ -129,9 +129,6 @@ export function BookingForm() {
                     <div key={name}>
                       <label htmlFor={`booking-${name}`} className={labelClass}>{label}{required ? " *" : ""}</label>
                       <input id={`booking-${name}`} name={name} type={type} required={required} className={inputClass} />
-                      {person === "student" && suffix === "Email" && (
-                        <p className="text-xs text-ink/60 mt-1">Please use a personal email rather than a school email.</p>
-                      )}
                     </div>
                   );
                 })}
