@@ -2,12 +2,12 @@ import { Star } from "lucide-react";
 
 const videos = [
   {
-    src: "https://drive.google.com/file/d/1sJPNamHRSR4vUmqVakL81O-jfTaELDYj/preview",
+    src: "https://drive.google.com/file/d/14-v6Ie7ftujy7A3rlsMEJ4vGObQfspkm/preview",
     name: "Tanmay",
     role: "Raw 49 · MHS · 99.65 ATAR",
   },
   {
-    src: "https://drive.google.com/file/d/1pa8tlXE2FWexTIaEq5vtR6nZ2fb6WS-6/preview",
+    src: "https://drive.google.com/file/d/1RSBTK7QL5ZR614TdocmswYRGIw-HG6JU/preview",
     name: "Ranusha",
     role: "Raw 44 · St Kevin's College",
   },
