@@ -71,11 +71,11 @@ export function BookingForm() {
 
   const inputClass =
     "w-full border-b border-ink/15 py-3 focus:outline-none focus:border-brand transition-colors text-sm font-light bg-transparent";
-  const labelClass = "text-sm font-medium text-ink/90 block mb-2";
+  const labelClass = "text-sm font-medium text-black block mb-2";
 
   return (
     <section id="book" className="py-24 lg:py-32 px-6 bg-brand/5">
-      <div className="max-w-4xl mx-auto flex flex-col gap-10 lg:gap-12">
+      <div className="max-w-[806px] mx-auto flex flex-col gap-10 lg:gap-12">
         <div className="text-center">
           <h2 className="text-4xl lg:text-5xl font-extralight leading-tight mb-8 text-balance">
             Start your journey to your dream ATAR.
@@ -159,7 +159,7 @@ export function BookingForm() {
           </div>
           {(selectedSubjects.includes(ENGLISH_3_4) || selectedSubjects.includes(ENGLISH_1_2)) && (
             <div>
-              <label className="text-sm font-light text-ink/70 block mb-2">
+              <label className="text-sm font-light text-black block mb-2">
                 What texts/framework are you studying, and if possible give the order of
                 texts/frameworks studied (i.e. 1. Oedipus the King 2. Protest 3. Memory Police). If
                 you don&apos;t know the order yet or know the texts yet — you can just leave this
